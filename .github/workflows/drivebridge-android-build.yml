@@ -24,10 +24,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -f "DriveBridge-Source.zip.gz.b64" ]]; then
+          if [[ -f "source-part-00.b64" ]]; then
             echo "Validating and expanding the initial DriveBridge package..."
             cat \
-              DriveBridge-Source.zip.gz.b64 \
+              source-part-00.b64 \
+              source-part-01.b64 \
+              source-part-02.b64 \
+              source-part-03.b64 \
+              source-part-04.b64 \
+              source-part-05.b64 \
               source-part-06.b64 \
               source-part-07.b64 \
               source-part-08.b64 \
@@ -40,11 +45,18 @@ jobs:
             python3 .github/scripts/expand_source.py "$RUNNER_TEMP/DriveBridge.zip"
 
             rm -f \
-              DriveBridge-Source.zip.gz.b64 \
+              source-part-00.b64 \
+              source-part-01.b64 \
+              source-part-02.b64 \
+              source-part-03.b64 \
+              source-part-04.b64 \
+              source-part-05.b64 \
               source-part-06.b64 \
               source-part-07.b64 \
               source-part-08.b64 \
-              source-part-09.b64
+              source-part-09.b64 \
+              DriveBridge-Source.zip.gz.b64 \
+              BUILD_TRIGGER.md
 
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
