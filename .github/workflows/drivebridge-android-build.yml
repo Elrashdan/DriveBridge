@@ -37,31 +37,7 @@ jobs:
               | gzip --decompress \
               > "$RUNNER_TEMP/DriveBridge.zip"
 
-            python3 - <<'PY'
-            from pathlib import Path
-            from zipfile import ZipFile
-
-            root = Path(".").resolve()
-            archive_path = Path(__import__("os").environ["RUNNER_TEMP"]) / "DriveBridge.zip"
-
-            with ZipFile(archive_path) as archive:
-                bad_member = archive.testzip()
-                if bad_member:
-                    raise SystemExit(f"Corrupt ZIP member: {bad_member}")
-
-                for info in archive.infolist():
-                    if info.is_dir():
-                        continue
-                    # The bootstrap workflow in this repository is the single CI entry point.
-                    if info.filename == ".github/workflows/android-build.yml":
-                        continue
-                    destination = (root / info.filename).resolve()
-                    if destination != root and root not in destination.parents:
-                        raise SystemExit(f"Unsafe archive path: {info.filename}")
-                    archive.extract(info, root)
-
-            print("DriveBridge source expanded successfully.")
-            PY
+            python3 .github/scripts/expand_source.py "$RUNNER_TEMP/DriveBridge.zip"
 
             rm -f \
               DriveBridge-Source.zip.gz.b64 \
