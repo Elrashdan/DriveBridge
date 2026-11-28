@@ -82,7 +82,9 @@ jobs:
       - name: Install Android SDK 37
         shell: bash
         run: |
-          yes | sdkmanager --licenses >/dev/null
+          set +o pipefail
+          yes | sdkmanager --licenses >/dev/null 2>&1
+          set -o pipefail
           sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"
 
       - name: Set up Gradle 9.6
